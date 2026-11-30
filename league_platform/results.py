@@ -15,14 +15,14 @@ Who plays whom ("play all"), on every board:
   * every player's Pac-Man against every player's ghost, its OWN ghost included
   * every player's Pac-Man against random_ghost and baseline_ghost
   * baseline_pacman against every player's ghost
-Players are the files in agents/ (students, plus agent_nerd.py and agent_ulanov.py tagged "instructor").
+Players are the files in agents/ (students, plus agent_nerd.py tagged "instructor").
 
 Ranking (same rule as the league, instructor/league.py):
   pac_avg   = mean Pac-Man score against every OTHER player's ghost and the random ghost
   ghost_avg = mean ghost score against every OTHER player's Pac-Man
   league    = (pac_avg + ghost_avg) / 2; ties broken by pac_avg, then name
 Games against your own ghost are played and shown (matrix diagonal) but never counted.
-The instructor agents (INSTRUCTOR) play everyone and their games count for the students, but they are not ranked.
+The instructor's agent plays everyone and its games count for the students, but it is not ranked.
 """
 import argparse
 import glob
@@ -42,7 +42,7 @@ REPLAYS = os.path.join(STORE, "replays")
 GAMES = os.path.join(STORE, "games.json")
 
 HOUSE = {"baseline_pacman": "pacman", "baseline_ghost": "ghost", "random_ghost": "ghost"}
-INSTRUCTOR = {"nerd", "ulanov"}
+INSTRUCTOR = {"nerd"}
 LEAGUE_TIME_LIMIT = 0.1
 GAME_TIMEOUT = 240                      # seconds before a game counts as "hung"
 
