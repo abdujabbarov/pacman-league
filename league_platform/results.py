@@ -23,6 +23,8 @@ Ranking (same rule as the league, instructor/league.py):
   league    = (pac_avg + ghost_avg) / 2; ties broken by pac_avg, then name
 Games against your own ghost are played and shown (matrix diagonal) but never counted.
 The instructor's agent plays everyone and its games count for the students, but it is not ranked.
+Guests (GUEST) play everyone and their games are stored and shown, but they are left out of the
+ranking entirely: no row, and their games count for nobody.
 """
 import argparse
 import glob
@@ -43,6 +45,7 @@ GAMES = os.path.join(STORE, "games.json")
 
 HOUSE = {"baseline_pacman": "pacman", "baseline_ghost": "ghost", "random_ghost": "ghost"}
 INSTRUCTOR = {"nerd"}
+GUEST = {"ulanov"}                      # plays, shown, never ranked or counted
 LEAGUE_TIME_LIMIT = 0.1
 GAME_TIMEOUT = 240                      # seconds before a game counts as "hung"
 
@@ -61,6 +64,8 @@ def kind_of(owner):
         return "house"
     if owner in INSTRUCTOR:
         return "instructor"
+    if owner in GUEST:
+        return "guest"
     return "student"
 
 
@@ -283,7 +288,8 @@ def scope_boards(scope):
 def ranking(scope="test"):
     """Ranking + Pac-Man x ghost matrix over the boards in scope."""
     bs = scope_boards(scope)
-    ps = sorted(players())
+    allp = sorted(players())
+    ps = [o for o in allp if kind_of(o) != "guest"]    # guests: not ranked, their games not counted
     games = [g for g in load().values() if g["board"] in bs]
     by = {}
     for g in games:
@@ -318,8 +324,8 @@ def ranking(scope="test"):
         else:
             r["rank"] = None
 
-    pac_axis = ps + ["baseline_pacman"]
-    ghost_axis = ps + ["baseline_ghost", "random_ghost"]
+    pac_axis = allp + ["baseline_pacman"]
+    ghost_axis = allp + ["baseline_ghost", "random_ghost"]
     cells = {}
     for p in pac_axis:
         for g in ghost_axis:

@@ -39,8 +39,10 @@ Pac-Man / ghost / board counts. Games with a human player are not stored.
 - Pac-Man avg: against every other player's ghost and the random ghost.
 - Ghost avg: against every other player's Pac-Man.
 - League score: the mean of the two; ties by Pac-Man avg. Games against your own ghost are shown, not counted.
-- nerd plays everyone and counts as an opponent but is not ranked. Before ulanov (a ranked player) was added, the test
-  boards reproduced `ranking_public.md` exactly (results/ was seeded from `private/battle_with_nerd/replays`).
+- nerd plays everyone and counts as an opponent but is not ranked. On the test boards this reproduces
+  `ranking_public.md` exactly (results/ was seeded from `private/battle_with_nerd/replays`).
+- ulanov is a guest (`GUEST` in results.py): it plays everyone and its games are shown, but it has no ranking row
+  and its games count for nobody.
 
 ## Command line
 

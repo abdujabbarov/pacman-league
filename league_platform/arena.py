@@ -185,7 +185,7 @@ def make_handler(arena: Arena):
                         return self._send(200, f.read(), "text/html")
                 if u.path == "/api/list":
                     ag = arena.agents()
-                    order = {"student": 0, "instructor": 1, "house": 2}
+                    order = {"student": 0, "instructor": 1, "guest": 1, "house": 2}
                     return self._send(200, {"agents": [{"name": n, "label": v["label"], "side": v["side"], "kind": v["kind"]}
                                                        for n, v in sorted(ag.items(), key=lambda kv: (order[kv[1]["kind"]], kv[1]["label"]))],
                                             "boards": [{"name": b, "label": results.board_label(b), "kind": results.board_kind(b)}
