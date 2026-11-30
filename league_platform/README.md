@@ -6,7 +6,7 @@ league_platform/
   submissions.py         finds every agent in ../Submission, checks it, loads the passing ones into agents/
   results.py             the game store (results/), the ranking, and "play all games"
   build_site.py          results/ -> ../docs/data/ (the students' replay site on GitHub Pages)
-  agents/                agent_<surname>.py (loaded submissions) + agent_nerd.py (yours, "instructor")
+  agents/                agent_<surname>.py (loaded submissions) + agent_nerd.py, agent_ulanov.py ("instructor")
   boards/                practice1-3 (training boards) + hidden1-2 (test boards = the league)
   results/               games.json (latest game per Pac-Man/ghost/board) + replays/ + submissions.json
   battle.py              the original offline league via ../instructor/league.py -> private/battle/
@@ -39,8 +39,8 @@ Pac-Man / ghost / board counts. Games with a human player are not stored.
 - Pac-Man avg: against every other player's ghost and the random ghost.
 - Ghost avg: against every other player's Pac-Man.
 - League score: the mean of the two; ties by Pac-Man avg. Games against your own ghost are shown, not counted.
-- nerd plays everyone and counts as an opponent but is not ranked. On the test boards this reproduces
-  `ranking_public.md` exactly (results/ was seeded from `private/battle_with_nerd/replays`).
+- The instructor agents (nerd, ulanov — `INSTRUCTOR` in results.py) play everyone and count as opponents but are not ranked. With nerd only (before ulanov was added), the test boards reproduced
+  `ranking_public.md` exactly (results/ was seeded from `private/battle_with_nerd/replays`); ulanov's games now count too.
 
 ## Command line
 
